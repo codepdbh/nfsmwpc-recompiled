@@ -52,7 +52,11 @@ void createFile(){
     switch(disposition){case 1:options|=O_CREAT|O_EXCL;break;case 2:options|=O_CREAT|O_TRUNC;break;case 3:break;case 4:options|=O_CREAT;break;case 5:options|=O_TRUNC;break;default:lastError=87;ret(UINT32_MAX,7);return;}
     bool existed=std::filesystem::exists(path);
     int descriptor=disposition==3&&!(access&0x40000000u)&&discCheckSwitch(path) ? ::open("/dev/null",O_RDONLY|O_CLOEXEC) : ::open(path.c_str(),options|O_CLOEXEC,0600);
-    NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSMW","Guest file %s access=%x disposition=%u",path.filename().string().c_str(),access,disposition);
+    // The size names the edition of a data file: players whose game stops at the
+    // same place on every start (MW #1020: right after the language pack) can then
+    // be compared with a working copy.
+    struct stat status{};long long bytes=descriptor>=0&&fstat(descriptor,&status)==0?static_cast<long long>(status.st_size):-1;
+    NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSMW","Guest file %s access=%x disposition=%u size=%lld",path.filename().string().c_str(),access,disposition,bytes);
     if(descriptor<0){lastError=fileError();ret(UINT32_MAX,7);return;}uint32_t handle=nextFileHandle++;fileHandles.emplace(handle,descriptor);lastError=(disposition==2||disposition==4)&&existed?183:0;ret(handle,7);
 }
 void readFile(){

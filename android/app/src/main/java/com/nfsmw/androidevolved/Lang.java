@@ -150,6 +150,11 @@ final class Lang {
                 "A GPU deste telefone não aguenta a resolução nativa ou 75%: o jogo fica lento e o som corta. Usar resolução de 50%? Você pode mudar depois em Opções.");
         add("Usar ajustes ligeros", "Use light settings", "Usar ajustes leves");
         add("Jugar así", "Play like this", "Jogar assim");
+        add("Versión de 64 bits disponible", "64-bit version available", "Versão de 64 bits disponível");
+        add("Tu teléfono es de 64 bits, pero tienes instalado el APK de 32 bits (armeabi-v7a). El APK arm64 va más rápido y admite drivers Turnip y PanVK. Se instala encima de esta versión y conserva tus partidas y ajustes.",
+            "Your phone is 64-bit, but the 32-bit APK (armeabi-v7a) is installed. The arm64 APK runs faster and supports Turnip and PanVK drivers. It installs over this version and keeps your saves and settings.",
+            "Seu telefone é de 64 bits, mas o APK de 32 bits (armeabi-v7a) está instalado. O APK arm64 é mais rápido e aceita drivers Turnip e PanVK. Ele é instalado por cima desta versão e mantém seus saves e ajustes.");
+        add("Descargar arm64", "Download arm64", "Baixar arm64");
         add("Cerrar", "Close", "Fechar");
         add("El modo online del juego (EA Nation) se conecta a este servidor de la comunidad en lugar de los servidores de EA, ya cerrados.",
                 "The game's online mode (EA Nation) connects to this community server instead of EA's servers, which are closed.",
