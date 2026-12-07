@@ -155,6 +155,15 @@ final class Lang {
             "Your phone is 64-bit, but the 32-bit APK (armeabi-v7a) is installed. The arm64 APK runs faster and supports Turnip and PanVK drivers. It installs over this version and keeps your saves and settings.",
             "Seu telefone é de 64 bits, mas o APK de 32 bits (armeabi-v7a) está instalado. O APK arm64 é mais rápido e aceita drivers Turnip e PanVK. Ele é instalado por cima desta versão e mantém seus saves e ajustes.");
         add("Descargar arm64", "Download arm64", "Baixar arm64");
+        add("Mods (carpeta mods)", "Mods (mods folder)", "Mods (pasta mods)");
+        add("Activados · se cargan los de la carpeta mods", "On · loads the mods folder", "Ativados · carrega a pasta mods");
+        add("Desactivados · juego original", "Off · original game", "Desativados · jogo original");
+        add("Mods: %s", "Mods: %s", "Mods: %s");
+        add("Mods desactivados en Opciones (%d en la carpeta)", "Mods off in Options (%d in the folder)", "Mods desativados nas Opções (%d na pasta)");
+        add("Mods no compatibles", "Unsupported mods", "Mods não compatíveis");
+        add("Estos archivos de la carpeta mods son programas (.asi, .dll o .exe) y no pueden funcionar en Android: el juego es una traducción del ejecutable original. Se ignoran. Los mods de datos (coches, texturas, vinilos...) sí funcionan.\n\n%s",
+            "These files in the mods folder are programs (.asi, .dll or .exe) and cannot run on Android: the game is a translation of the original executable. They are ignored. Data mods (cars, textures, vinyls...) do work.\n\n%s",
+            "Estes arquivos da pasta mods são programas (.asi, .dll ou .exe) e não funcionam no Android: o jogo é uma tradução do executável original. Eles são ignorados. Mods de dados (carros, texturas, vinis...) funcionam.\n\n%s");
         add("Cerrar", "Close", "Fechar");
         add("El modo online del juego (EA Nation) se conecta a este servidor de la comunidad en lugar de los servidores de EA, ya cerrados.",
                 "The game's online mode (EA Nation) connects to this community server instead of EA's servers, which are closed.",

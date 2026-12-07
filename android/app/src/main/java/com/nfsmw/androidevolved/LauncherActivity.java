@@ -209,6 +209,13 @@ public final class LauncherActivity extends Activity {
                 : ready ? tr("Memoria interna/nfsmw")
                 : nested != null ? tr("Los archivos están en «%s»: mueve su contenido directamente a memoria interna/nfsmw.", nested)
                 : tr("Copia los archivos de tu juego (Speed.exe y sus carpetas) dentro de:\n%s", root.getAbsolutePath()));
+        if (ready) {
+            // The mods folder (GameMods): created with its instructions, its mods listed here.
+            GameMods.prepare();
+            List<String> mods = GameMods.names();
+            if (!mods.isEmpty()) addCheck(GameOptions.get(this, GameOptions.MODS).equals("on")
+                    ? tr("Mods: %s", String.join(", ", mods)) : tr("Mods desactivados en Opciones (%d en la carpeta)", mods.size()), true, true);
+        }
         play.setEnabled(ready);
         play.setAlpha(ready ? 1f : .45f);
         access.setVisibility(allowed ? View.GONE : View.VISIBLE);
@@ -530,6 +537,7 @@ public final class LauncherActivity extends Activity {
 
     private void play() {
         if (suggest64BitApk()) return;
+        if (warnUnsupportedMods()) return;
         if (suggestLighterSettings()) return;
         if (android.os.Process.is64Bit() && GpuDrivers.selected(this) != null) probeDriver(true);
         else launch();
@@ -546,6 +554,22 @@ public final class LauncherActivity extends Activity {
     // About 40 reports in two weeks came from such phones (Dimensity 7050, Helio G85/G99,
     // Snapdragon 4 Gen 2). The arm64 APK installs over this one and keeps the saves.
     // Asked once.
+    // .asi/.dll/.exe files in the mods folder cannot run: the game is the lifted original
+    // executable. Said once for each set of such files.
+    private boolean warnUnsupportedMods() {
+        if (!GameOptions.get(this, GameOptions.MODS).equals("on")) return false;
+        List<String> code = GameMods.unsupported();
+        String key = String.join("|", code);
+        if (code.isEmpty() || key.equals(GameOptions.prefs(this).getString("mods_unsupported_shown", ""))) return false;
+        GameOptions.prefs(this).edit().putString("mods_unsupported_shown", key).apply();
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(tr("Mods no compatibles"))
+                .setMessage(tr("Estos archivos de la carpeta mods son programas (.asi, .dll o .exe) y no pueden funcionar en Android: el juego es una traducción del ejecutable original. Se ignoran. Los mods de datos (coches, texturas, vinilos...) sí funcionan.\n\n%s", String.join("\n", code)))
+                .setPositiveButton(tr("Jugar así"), (dialog, which) -> play())
+                .show();
+        return true;
+    }
+
     private boolean suggest64BitApk() {
         if (android.os.Process.is64Bit() || Build.SUPPORTED_64_BIT_ABIS.length == 0
                 || GameOptions.prefs(this).getBoolean("abi_asked", false)) return false;
@@ -597,6 +621,7 @@ public final class LauncherActivity extends Activity {
                 .putExtra("renderWidth", size[0]).putExtra("renderHeight", size[1])
                 .putExtra("frameCap", Integer.parseInt(GameOptions.get(this, GameOptions.FPS)))
                 .putExtra("widescreen", GameOptions.get(this, GameOptions.WIDESCREEN).equals("on"))
+                .putExtra("mods", GameOptions.get(this, GameOptions.MODS).equals("on"))
                 .putExtra("minimapTop", GameOptions.get(this, GameOptions.MINIMAP).equals("top"))
                 .putExtra("backBuffers", Integer.parseInt(GameOptions.get(this, GameOptions.LATENCY)))
                 .putExtra("cpuTextures", GameOptions.get(this, GameOptions.TEXTURES).equals("cpu"))

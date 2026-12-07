@@ -21,7 +21,7 @@ final class GameOptions {
     }
 
     static final String RESOLUTION = "resolution", FPS = "fps", WIDESCREEN = "widescreen", LATENCY = "latency",
-            TEXTURES = "textures", MINIMAP = "minimap", LANGUAGE = "language", GAMEPAD = "gamepad";
+            TEXTURES = "textures", MINIMAP = "minimap", LANGUAGE = "language", GAMEPAD = "gamepad", MODS = "mods";
 
     static final Option[] ALL = {
             new Option(RESOLUTION, "Resolución interna", "75",
@@ -46,6 +46,9 @@ final class GameOptions {
             new Option(GAMEPAD, "Mando Bluetooth/USB", "keys",
                     new String[] {"keys", "directinput"},
                     new String[] {"Como teclado · compatible", "Joystick DirectInput · analógico, experimental"}),
+            new Option(MODS, "Mods (carpeta mods)", "on",
+                    new String[] {"on", "off"},
+                    new String[] {"Activados · se cargan los de la carpeta mods", "Desactivados · juego original"}),
     };
 
     private static final String PREFS = "nfsmw_game";
