@@ -211,9 +211,11 @@ final class Lang {
         add("Reportar en GitHub", "Report on GitHub", "Reportar no GitHub");
         add("Ahora no", "Not now", "Agora não");
         add("Preparando el registro…", "Preparing the log…", "Preparando o registro…");
-        add("El registro completo se ha guardado en:\n%s\n\nSe abrirá la issue en GitHub con un resumen técnico ya escrito. Describe qué pasó y, si puedes, adjunta ese ZIP (GitHub no permite adjuntarlo automáticamente).",
-                "The full log was saved to:\n%s\n\nA GitHub issue will open with a technical summary already written. Describe what happened and, if you can, attach that ZIP (GitHub does not allow attaching it automatically).",
-                "O registro completo foi salvo em:\n%s\n\nUma issue será aberta no GitHub com um resumo técnico já escrito. Descreva o que aconteceu e, se puder, anexe esse ZIP (o GitHub não permite anexá-lo automaticamente).");
+        add("Se abrirá GitHub con las líneas de error del juego ya escritas. Solo tienes que contar qué pasó y pulsar el botón para enviar; no hace falta adjuntar nada.\n\nEl texto será público: incluye el modelo de tu móvil y el registro del juego. Un registro más largo queda copiado, por si te lo piden: basta con pegarlo en un comentario.",
+                "GitHub will open with the game's error lines already written. Just tell us what happened and press the button to send it; there is nothing to attach.\n\nThe text will be public: it includes your phone model and the game's log. A longer log is left copied in case you are asked for it: just paste it in a comment.",
+                "O GitHub será aberto com as linhas de erro do jogo já escritas. Basta contar o que aconteceu e tocar no botão para enviar; não é preciso anexar nada.\n\nO texto será público: inclui o modelo do seu celular e o registro do jogo. Um registro mais longo fica copiado, caso alguém peça: basta colá-lo em um comentário.");
+        add("Guardar ZIP", "Save ZIP", "Salvar ZIP");
+        add("Guardado en: ", "Saved to: ", "Salvo em: ");
         add("Abrir GitHub", "Open GitHub", "Abrir GitHub");
         add("No se pudo preparar el registro: ", "Could not prepare the log: ", "Não foi possível preparar o registro: ");
         add("No hay un navegador para abrir %s", "No browser available to open %s", "Não há navegador para abrir %s");

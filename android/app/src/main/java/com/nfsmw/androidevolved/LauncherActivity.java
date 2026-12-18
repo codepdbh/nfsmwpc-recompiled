@@ -503,27 +503,44 @@ public final class LauncherActivity extends Activity {
     }
 
     /**
-     * Builds the report ZIP, saves it to Download/NFSMW and opens a pre-filled GitHub issue. GitHub
-     * cannot take an attachment through the link, so the issue already carries a technical summary
-     * and the player is told where the ZIP is to attach it.
+     * Opens a GitHub issue with the error lines of the last session already written: most players
+     * cannot attach a file. The longer log is left on the clipboard, and the full ZIP can still be
+     * saved when a developer asks for it.
      */
     private void prepareReport(String crash) {
         status.setText(tr("Preparando el registro…"));
         worker.execute(() -> {
             try {
-                File report = Diagnostics.createReport(this);
-                String location = Diagnostics.saveToDownloads(this, report);
-                Uri issue = Diagnostics.issueUri(this, crash, location);
+                Diagnostics.Issue issue = Diagnostics.issue(this, crash);
                 main.post(() -> {
                     refresh();
+                    if (isFinishing() || isDestroyed()) return;
                     new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                             .setTitle(tr("Reportar en GitHub"))
-                            .setMessage(tr("El registro completo se ha guardado en:\n%s\n\nSe abrirá la issue en GitHub con un resumen técnico ya escrito. Describe qué pasó y, si puedes, adjunta ese ZIP (GitHub no permite adjuntarlo automáticamente).", location))
-                            .setPositiveButton(tr("Abrir GitHub"), (dialog, which) -> openUrl(issue))
+                            .setMessage(tr("Se abrirá GitHub con las líneas de error del juego ya escritas. Solo tienes que contar qué pasó y pulsar el botón para enviar; no hace falta adjuntar nada.\n\nEl texto será público: incluye el modelo de tu móvil y el registro del juego. Un registro más largo queda copiado, por si te lo piden: basta con pegarlo en un comentario."))
+                            .setPositiveButton(tr("Abrir GitHub"), (dialog, which) -> {
+                                try {
+                                    ((android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(
+                                            android.content.ClipData.newPlainText("log", issue.log));
+                                } catch (RuntimeException ignored) { }  // only a convenience
+                                openUrl(issue.uri);
+                            })
+                            .setNeutralButton(tr("Guardar ZIP"), (dialog, which) -> saveReportZip())
                             .setNegativeButton(tr("Cancelar"), null).show();
                 });
             } catch (Exception error) {
                 main.post(() -> { refresh(); message(tr("Reportar un problema"), tr("No se pudo preparar el registro: ") + error.getMessage()); });
+            }
+        });
+    }
+
+    private void saveReportZip() {
+        worker.execute(() -> {
+            try {
+                String location = Diagnostics.saveToDownloads(this, Diagnostics.createReport(this));
+                main.post(() -> message(tr("Guardar ZIP"), tr("Guardado en: ") + location));
+            } catch (Exception error) {
+                main.post(() -> message(tr("Reportar un problema"), tr("No se pudo preparar el registro: ") + error.getMessage()));
             }
         });
     }

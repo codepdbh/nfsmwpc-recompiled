@@ -3,12 +3,12 @@
 
 ### Android downloads / Descargas Android
 
-[Most Wanted v0.1.7](https://github.com/codepdbh/nfsmwpc-recompiled/releases/tag/v0.1.7)
+[Most Wanted: latest version](https://github.com/codepdbh/nfsmwpc-recompiled/releases/latest)
 
 | APK | Architecture |
 |---|---|
-| [ARM64 / 64 bits](https://github.com/codepdbh/nfsmwpc-recompiled/releases/download/v0.1.7/NFSMWPC-AndroidEvolved-v0.1.7-arm64.apk) | arm64-v8a, recommended |
-| [ARMv7 / 32 bits](https://github.com/codepdbh/nfsmwpc-recompiled/releases/download/v0.1.7/NFSMWPC-AndroidEvolved-v0.1.7-armeabi-v7a.apk) | armeabi-v7a; requires Android with 32-bit app support |
+| [ARM64 / 64 bits](https://github.com/codepdbh/nfsmwpc-recompiled/releases/latest) | arm64-v8a, recommended |
+| [ARMv7 / 32 bits](https://github.com/codepdbh/nfsmwpc-recompiled/releases/latest) | armeabi-v7a; requires Android with 32-bit app support |
 
 Android 10+ and Vulkan 1.1+. Both APKs use the same package and signing key;
 install the architecture supported by your device. Original game data is required.
@@ -52,6 +52,19 @@ The launcher sets the internal resolution, FPS limit, proportional widescreen HU
 mode, Vulkan driver (system or a custom Turnip ZIP) and the Online server. In game, the on-screen
 controls can be moved, resized and switched to classic, Xbox or PlayStation layouts, or replaced by
 tilt steering or a Bluetooth/USB gamepad.
+
+### Installing mods
+
+1. **Open the launcher once.** It creates the `nfsmw/mods` folder in internal storage, with a `LEEME.txt` (read me).
+2. **Extract the mod** (`.zip`, `.rar` or `.7z`). The game does not read compressed files.
+3. **Copy the mod's folder into `nfsmw/mods`.** Inside, it needs the same folders as the game, for example `nfsmw/mods/MyMod/CARS/...` or `nfsmw/mods/MyMod/GLOBAL/...`.
+4. **Open the launcher.** The main screen lists the mods that will load. Start the game.
+
+- **To remove a mod**, delete its folder. To play without any, turn them off in the launcher options. The original game files are not changed.
+- **If the mod has an installer or is installed with a PC tool**, install it first on a copy of the game on your PC. Then copy the files it changed into `nfsmw/mods/MyMod`, in the same folders.
+- **If two mods have the same file**, only one is used: the last in alphabetical order. Start the names with `01_`, `02_`... to choose. Their changes are not merged.
+- **Data mods work**: cars, textures, vinyls, tracks, languages. Mods that need an `.asi`, a `.dll` or a modified `Speed.exe`, such as Unlimiter or ASI Loader plugins, **do not work**.
+- **If the game crashes with a mod**, turn mods off and try again before reporting it.
 
 ### What's new in v0.1.7
 
@@ -169,6 +182,19 @@ del minimapa (arriba a la izquierda por defecto, para que el pulgar del volante 
 CPU/GPU, modo de texturas comprimidas, driver Vulkan (del sistema o un ZIP de Turnip) y servidor
 Online. En el juego, los controles táctiles se pueden mover, redimensionar y cambiar a los estilos
 clásico, Xbox o PlayStation, o sustituir por inclinación o por un mando Bluetooth/USB.
+
+### Cómo instalar mods
+
+1. **Abre el launcher una vez.** Crea la carpeta `nfsmw/mods` en la memoria interna, con un `LEEME.txt`.
+2. **Descomprime el mod** (`.zip`, `.rar` o `.7z`). El juego no lee archivos comprimidos.
+3. **Copia la carpeta del mod dentro de `nfsmw/mods`.** Dentro debe tener las mismas carpetas que el juego, por ejemplo `nfsmw/mods/MiMod/CARS/...` o `nfsmw/mods/MiMod/GLOBAL/...`.
+4. **Abre el launcher.** La pantalla principal muestra los mods que se van a cargar. Pulsa jugar.
+
+- **Para quitar un mod**, borra su carpeta. Para jugar sin ninguno, desactívalos en **Opciones → Mods**. Los archivos originales del juego no se modifican.
+- **Si el mod trae un instalador o se instala con un programa de PC**, instálalo primero en una copia del juego en tu PC. Después copia los archivos que haya cambiado a `nfsmw/mods/MiMod`, en sus mismas carpetas.
+- **Si dos mods traen el mismo archivo**, solo se usa uno: el último por orden alfabético. Pon `01_`, `02_`... delante del nombre para elegir. Los cambios de los dos no se mezclan.
+- **Funcionan los mods de datos**: coches, texturas, vinilos, pistas, idiomas. **No funcionan** los que necesitan `.asi`, `.dll` o un `Speed.exe` modificado, como Unlimiter o los plugins de ASI Loader.
+- **Si el juego se cierra con un mod**, desactiva los mods y prueba otra vez antes de reportarlo.
 
 ### Novedades de v0.1.7
 
